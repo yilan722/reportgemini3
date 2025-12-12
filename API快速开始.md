@@ -92,3 +92,5 @@ print(data['report'])
 - 如果报告生成时间可能超过HTTP超时，使用异步接口
 - 生产环境建议配置HTTPS和API密钥认证
 
+
+

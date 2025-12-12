@@ -132,9 +132,13 @@ class InformationCollectorAgent:
         if collection_result["status"] != "success":
             return "信息收集失败"
         
-        formatted_text = f"# {collection_result['company']} - 实时信息汇总\n\n"
+        company = collection_result.get('company') or '未知公司'
+        success_count = collection_result.get('success_count', 0)
+        total_queries = collection_result.get('total_queries', 0)
+        
+        formatted_text = f"# {company} - 实时信息汇总\n\n"
         formatted_text += f"收集时间: 当前\n"
-        formatted_text += f"成功查询: {collection_result['success_count']}/{collection_result['total_queries']}\n\n"
+        formatted_text += f"成功查询: {success_count}/{total_queries}\n\n"
         
         # 按优先级组织信息
         for priority in ["high", "medium", "low"]:
@@ -152,16 +156,21 @@ class InformationCollectorAgent:
                 formatted_text += f"## {priority_label[priority]}\n\n"
                 
                 for result in priority_results:
-                    formatted_text += f"### {result['purpose']}\n"
-                    formatted_text += f"查询: {result['query']}\n\n"
-                    formatted_text += f"{result['content']}\n\n"
+                    purpose = result.get('purpose') or '未知目的'
+                    query = result.get('query') or '未知查询'
+                    content = result.get('content') or ''
+                    
+                    formatted_text += f"### {purpose}\n"
+                    formatted_text += f"查询: {query}\n\n"
+                    formatted_text += f"{content}\n\n"
                     
                     # 添加引用来源
                     citations = result.get('citations', [])
                     if citations:
                         formatted_text += "**引用来源:**\n"
                         for idx, citation in enumerate(citations, 1):
-                            formatted_text += f"{idx}. {citation}\n"
+                            if citation:  # 确保 citation 不是 None
+                                formatted_text += f"{idx}. {citation}\n"
                         formatted_text += "\n"
                     
                     formatted_text += "---\n\n"

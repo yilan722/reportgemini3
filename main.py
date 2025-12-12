@@ -118,9 +118,11 @@ class ValuationReportSystem:
             all_citations = []
             for result in collection_result.get("results", []):
                 if result.get("status") == "success" and result.get("citations"):
-                    for citation in result["citations"]:
-                        if citation not in all_citations:  # 去重
-                            all_citations.append(citation)
+                    citations = result.get("citations", [])
+                    if citations:
+                        for citation in citations:
+                            if citation and citation not in all_citations:  # 去重，并确保citation不是None
+                                all_citations.append(citation)
             
             # 重新生成专业格式报告（带正确的元数据和citations）
             analysis_result["report"] = self.professional_formatter.format_professional_report(
@@ -194,12 +196,15 @@ class ValuationReportSystem:
         
         # 准备报告内容
         report_content = f"# {company} 估值报告\n\n"
-        report_content += f"**生成时间**: {result['metadata']['timestamp']}\n\n"
-        report_content += f"**分析类型**: {result['metadata']['analysis_type']} | "
-        report_content += f"**查询数**: {result['metadata']['queries_successful']}/{result['metadata']['queries_executed']} | "
-        report_content += f"**耗时**: {result['metadata']['elapsed_time']:.2f}秒\n\n"
+        metadata = result.get('metadata', {})
+        report = result.get('report', '')
+        
+        report_content += f"**生成时间**: {metadata.get('timestamp', 'N/A')}\n\n"
+        report_content += f"**分析类型**: {metadata.get('analysis_type', 'N/A')} | "
+        report_content += f"**查询数**: {metadata.get('queries_successful', 0)}/{metadata.get('queries_executed', 0)} | "
+        report_content += f"**耗时**: {metadata.get('elapsed_time', 0):.2f}秒\n\n"
         report_content += "---\n\n"
-        report_content += result["report"]
+        report_content += report if report else "报告内容为空"
         
         # 格式化报告（转换HTML表格为Markdown）
         formatted_content = self._format_report_content(report_content)

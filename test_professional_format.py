@@ -52,3 +52,5 @@ else:
     print(f"\n❌ 报告生成失败:")
     print(f"  错误: {result.get('error')}")
 
+
+

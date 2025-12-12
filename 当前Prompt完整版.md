@@ -314,3 +314,5 @@ RevenueGrowthMargin$94.0B+10%46.5%
 **总结**：当前prompt通过**Few-Shot Examples + 明确规则 + 视觉化展示**，
 成功让Qwen生成了正确格式的markdown表格！🎉
 
+
+

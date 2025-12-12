@@ -149,3 +149,5 @@ class QwenClientEnhanced:
         else:
             raise Exception(f"Qwen API调用失败: {result.get('error', '未知错误')}")
 
+
+

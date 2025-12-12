@@ -234,3 +234,5 @@ result = system.generate_report(company="你想分析的公司")
 
 **需要帮助？** 查看详细文档：`AI深度洞察优化说明.md`
 
+
+

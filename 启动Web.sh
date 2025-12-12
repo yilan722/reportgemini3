@@ -23,3 +23,5 @@ echo ""
 # 启动streamlit
 streamlit run web_app.py
 
+
+
